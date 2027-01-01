@@ -1,0 +1,37 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "All that the page may do: call the app's own commands and hear its events.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-ask-again",
+    "allow-board",
+    "allow-change",
+    "allow-check-server",
+    "allow-choose-env-file",
+    "allow-day",
+    "allow-days",
+    "allow-edit-page",
+    "allow-file",
+    "allow-forget-env-file",
+    "allow-hear",
+    "allow-install",
+    "allow-list",
+    "allow-merge-back",
+    "allow-models",
+    "allow-remove",
+    "allow-remove-utterance",
+    "allow-retry",
+    "allow-save-settings",
+    "allow-settings",
+    "allow-status",
+    "allow-talk",
+    "allow-talk-state",
+    "allow-undo",
+    "allow-write-page"
+  ]
+}

@@ -1,0 +1,44 @@
+[package]
+name = "daybook-app"
+description = "The desktop app."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "daybook"
+path = "src/main.rs"
+
+[features]
+vulkan = ["daybook-speech/vulkan"]
+metal = ["daybook-speech/metal"]
+# For tests/shots.py only: takes pictures of the app's own page. Never in a release.
+shots = ["dep:cairo-rs", "dep:webkit2gtk"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+daybook-core = { path = "../../crates/daybook-core" }
+daybook-sound = { path = "../../crates/daybook-sound" }
+daybook-speech = { path = "../../crates/daybook-speech" }
+ew-types = { workspace = true }
+notify-rust = "4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+cairo-rs = { version = "0.22", features = ["png"], optional = true }
+webkit2gtk = { version = "3.1", optional = true }
+zbus = { version = "6", default-features = false, features = ["default-rt", "proxy"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

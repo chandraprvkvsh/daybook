@@ -1,0 +1,8 @@
+# The sherpa-onnx crate downloads a prebuilt library without checking it. With this it takes only the archive that
+# Earwitness fetched, and ew-voice checks its SHA-256 (run ../earwitness/scripts/fetch-sherpa.sh once).
+[env]
+SHERPA_ONNX_ARCHIVE_DIR = { value = "../earwitness/third_party/sherpa-onnx", relative = true }
+MACOSX_DEPLOYMENT_TARGET = "15.0"
+
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "link-arg=-Wl,-rpath,/usr/lib/swift"]
